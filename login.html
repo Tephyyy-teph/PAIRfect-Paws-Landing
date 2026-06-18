@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - PAIRfect Paws</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #fff7f7;
+}
+
+/* NAVBAR */
+ nav {
+      height: 70px;
+      background: #b31722;
+      display: flex;
+      align-items: center;
+      margin-left: -50px;
+      justify-content: space-between;
+      overflow: visible;
+      padding:20px 40px 20px 10px; /* Restored elegant side inset spacing */
+      position: relative;
+      flex-wrap: nowrap; /* Prevents layout items from clipping */
+      gap: 5px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .nav-logo-wide {
+      height: 200px;
+      width: auto;
+
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      margin-top: 1px;
+      background: #fff;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      margin-left: -60px;
+    }
+
+    .brand-name {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+      white-space: nowrap;
+
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px; /* Balanced modern horizontal gaps */
+    }
+
+    .nav-links a {
+      text-decoration: none;     
+      color: #fff;
+      font-size: 15px; /* Proportionate font sizes */
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a.login {
+      text-transform: none;
+      font-weight: 900;
+    }
+
+
+.nav-links a:hover {
+  text-decoration: none;
+}
+/* WRAPPER */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px);
+}
+
+/* CARD */
+.auth-card {
+  width: 420px;
+  background: #F2EFE8;
+  border: 1px solid #000;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+/* LOGO */
+.auth-logo {
+  width: 120px;
+  display: block;
+  margin: 0 auto 15px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  border-bottom: 2px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  border-bottom: 3px solid transparent;
+}
+
+.tab.active {
+  color: #b31722;
+  border-bottom: 3px solid #b31722;
+}
+
+/* FIELDS */
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.field input {
+  padding: 10px;
+  border: 1px solid #000;
+  border-radius: 6px;
+}
+
+/* ROW */
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row .field {
+  flex: 1;
+}
+
+/* FORGOT */
+.forgot {
+  text-align: right;
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.forgot a {
+  font-size: 12px;
+  color: #777;
+  text-decoration: none;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 12px;
+  background: #b31722;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* REGISTER */
+.checkbox {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  margin-top: 10px;
+}
+
+.note {
+  font-size: 10px;
+  text-align: center;
+  margin-top: 10px;
+  color: #666;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <img src="images/logo.png.png" class="nav-logo-wide">
+    <span class="nav-dot"></span>
+    <span class="brand-name">PAIRfect Paws</span>
+  </div>
+
+  <div class="nav-links">
+  <a href="index.html">HOME</a>
+  <a href="index.html#donate">DONATE</a>
+  <a href="login.html">LOGIN</a>
+  </div>
+</nav>
+
+<!-- LOGIN BOX -->
+<div class="login-wrapper">
+
+<div class="auth-card">
+
+  <img src="images/logo1.png.png" class="auth-logo">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" id="tab-login" onclick="showLogin()">Sign in</div>
+    <div class="tab" id="tab-register" onclick="showRegister()">Register</div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div id="loginForm">
+
+    <div class="field">
+      <label>Email*</label>
+      <input type="email">
+    </div>
+
+    <div class="field">
+      <label>Password*</label>
+      <input type="password">
+    </div>
+
+    <div class="forgot">
+      <a href="#">Forgot password?</a>
+    </div>
+
+    <button>Login</button>
+
+  </div>
+
+  <!-- REGISTER FORM -->
+  <div id="registerForm" style="display:none;">
+
+    <div class="row">
+      <div class="field">
+        <label>First Name*</label>
+        <input type="text">
+      </div>
+
+      <div class="field">
+        <label>Last Name*</label>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Email*</label>
+        <input type="email">
+      </div>
+
+      <div class="field">
+        <label>Phone*</label>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>Password*</label>
+        <input type="password">
+      </div>
+
+      <div class="field">
+        <label>Confirm Password*</label>
+        <input type="password">
+      </div>
+    </div>
+
+   <div class="checkbox-wrapper">
+  <label class="checkbox">
+    <input type="checkbox">
+    <span>I agree to terms and conditions under RA 8485 and RA 10173.</span>
+  </label>
+</div>
+
+    <button>Create Account</button>
+
+    <div class="note">
+      New accounts are assigned as Prospective Adopter.
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+
+<script>
+
+function showLogin() {
+  document.getElementById("loginForm").style.display = "block";
+  document.getElementById("registerForm").style.display = "none";
+
+  document.getElementById("tab-login").classList.add("active");
+  document.getElementById("tab-register").classList.remove("active");
+}
+
+function showRegister() {
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("registerForm").style.display = "block";
+
+  document.getElementById("tab-register").classList.add("active");
+  document.getElementById("tab-login").classList.remove("active");
+}
+
+</script>
+
+</body>
+</html>

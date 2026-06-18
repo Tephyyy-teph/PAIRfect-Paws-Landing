@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Cubs Pet Patrol</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #222;
+      margin: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .site-wrapper {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+}
+
+    .page {
+      width: 100%;
+    }
+
+    /* NAVBAR FIXED CSS */
+    nav {
+      height: 70px;
+      background: #b31722;
+      display: flex;
+      align-items: center;
+      margin-left: -50px;
+      justify-content: space-between;
+      overflow: visible;
+      padding:20px 40px 20px 10px; /* Restored elegant side inset spacing */
+      position: relative;
+      flex-wrap: nowrap; /* Prevents layout items from clipping */
+      gap: 5px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .nav-logo-wide {
+      height: 200px;
+      width: auto;
+
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      margin-top: 1px;
+      background: #fff;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+      margin-left: -60px;
+    }
+
+    .brand-name {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+      white-space: nowrap;
+
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px; /* Balanced modern horizontal gaps */
+    }
+
+    .nav-links a {
+      color: #fff;
+      font-size: 15px; /* Proportionate font sizes */
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a.login {
+      text-transform: none;
+      font-weight: 700;
+    }
+
+    /* HERO */
+    .hero {
+        width: 100%;
+        height: 100vh;   /* FULL SCREEN HEIGHT */
+        position: relative;
+
+        display: flex;
+        align-items: center; 
+
+        padding: 0 80px;
+
+        background-image:url('images/hero-bg.jpg.png');
+
+        background-size: 1500px;
+        background-position: center;
+        background-repeat: no-repeat;
+}
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+}
+
+    .hero-small-title {
+      margin: 0;  
+      font-size: 18px;
+      font-weight: 700;
+      color: #221d1d;
+      margin-bottom: 8px;
+      letter-spacing: -0.8px;
+    }
+    .hero-top, .hero-bottom {
+     display: flex;
+     flex-direction: column;
+     gap: 8px;
+}
+    .hero h1 {
+      font-size: 54px;
+      line-height: 1.1;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: -2px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #b31722;
+      display: inline; /* Smooth visual styling inline setup */
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #d8333d;
+      margin-bottom: 16px;
+      letter-spacing: -0.7px;
+    }
+
+    .hero p {
+      font-size: 22px;
+      line-height: 1.5;
+      color: #111;
+      max-width: 850px;
+    }
+
+    .hero-phone {
+      position: absolute;
+      top: 55px;
+      right: 80px;
+      transform: none;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      border: 3px solid #cc3a44;
+      border-radius: 16px 35px 35px 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      z-index: 100;
+    }
+
+    .phone-icon {
+      background: #b31722;
+      color: #fff;
+      padding: 16px 22px;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .phone-number {
+      color: #111;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* MISSION */
+    .mission {
+      display: flex;
+      align-items: center;
+      gap: 45px;
+      padding: 65px 80px;
+      background: #fff;
+    }
+
+    .mission-img {
+      flex: 0 0 300px;
+    }
+
+    .mission-img img {
+      width: 100%;
+      height: 350px;
+      border-radius: 1px;
+      object-fit: cover;
+    }
+
+    .mission-text h2 {
+      font-size: 54px;
+      font-weight: 900;
+      color: #1a1a1a;
+      margin-bottom: 14px;
+      line-height: 1.00;
+    }
+
+    .mission-text h2 span {
+      color: #b31722;
+    }
+
+    .mission-text p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      max-width: 650px;
+    }
+
+    .btn-primary {
+      background: #b31722;
+      color: #fff;
+
+      padding: 10px 20px;
+
+      border-radius: 999px;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      display: inline-block;   /* IMPORTANT FIX */
+
+      line-height: 1;
+
+      height: 38px;            /* locks shape */
+      min-height: 38px;
+
+      white-space: nowrap;
+}
+
+    .btn-primary:hover {
+      background: #92121d;
+      transform: scale(1.05);
+      transition: 0.2s ease;
+    }
+
+    /* SERVICES */
+    .services {
+      background: #f9f9f9;
+      padding: 65px 45px;
+      text-align: center;
+    }
+
+    .services h2 {
+      font-size: 45px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+
+    .services h2 span {
+      color: #b31722;
+    }
+
+    .services-grid {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: nowrap;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 0px;
+      width: 250px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(179, 23, 34, 0.15);
+
+      border-bottom: 4px solid #b31722;
+
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      transition: 0.3s;
+      transform: translateY(-8px);
+      box-shadow: 0 12px 28px rgba(179, 23, 34, 0.25);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+
+    }
+
+    .service-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #b31722;
+      margin-top: 12px;
+      padding: 0 12px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: #444;
+      padding: 0 15px 18px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* SHELTER */
+    .shelter {
+      background: #fff;
+      padding: 85px 100px 80px 50px; /* LEFT side reduced */
+      display: flex;
+      align-items: center;
+      gap: -80px;
+    }
+
+    .shelter-img img {
+      width: 500px;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-left: -90px;
+      margin-inline-start: -20;
+      margin-top: -20;
+    }
+    .shelter-text h2 {
+      font-size: 55px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.0;
+    }
+
+    .shelter-text h2 span {
+      color: #b31722;
+      
+    }
+
+    .shelter-info {
+      margin-top: 18px;
+    }
+
+    .shelter-item {
+      margin-bottom: 10px;
+    }
+
+    .img-box {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+}
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+}
+
+    .shelter-item h4 {
+      color: #b31722;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .shelter-item p {
+      font-size: 18px;
+      color: #555;
+    }
+
+
+
+    /* FOOTER */
+    .footer {
+      background: #f1f1f1;
+      padding: 42px 55px 24px;
+      color: #333;
+      border-top: 1px solid #d3d3d3;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 105px 1.5fr 1fr 1.2fr;
+      gap: 42px;
+      align-items: start;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .footer-logo-box {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .footer-logo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin-top: -58px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .footer-col h5 {
+      color: #b31722;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 9px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #333;
+      margin: 0;
+    }
+
+    .footer-line {
+      width: 73%;
+      height: 1px;
+      background: #8b8b8b;
+      margin: 34px auto 16px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 14px;
+      color: #333;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 991px) {
+      nav {
+        padding: 15px 30px;
+      }
+      .hero {
+        padding: 60px 30px;
+        flex-direction: column-reverse;
+        align-items: flex-start;
+      }
+      .hero-phone {
+        position: static;
+        margin-bottom: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 18px 24px;
+      }
+
+      .nav-left {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .nav-logo-wide {
+        width: 130px;
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .nav-links a {
+        font-size: 16px;
+      }
+
+      .hero {
+        padding: 42px 24px 50px;
+        min-height: 480px;
+      }
+
+      .hero-small-title {
+        font-size: 22px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+        margin-bottom: 20px;
+      }
+
+      .hero h2 {
+        font-size: 24px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .phone-number {
+        font-size: 14px;
+        padding: 10px 12px;
+      }
+
+      .phone-icon {
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+
+      .mission,
+      .shelter {
+        flex-direction: column;
+        padding: 45px 25px;
+      }
+
+      .mission-img {
+        flex: unset;
+        width: 100%;
+      }
+
+      .shelter-img img {
+        width: 100%;
+      }
+
+      .services {
+        padding: 45px 25px;
+      }
+
+      .footer {
+        padding: 35px 25px 20px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        text-align: left;
+      }
+
+      .footer-logo-box {
+        justify-content: flex-start;
+      }
+
+      .footer-line {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="site-wrapper">
+    <div class="page">
+
+      <nav>
+        <div class="nav-left">
+          <img src="images/logo.png.png" alt="Red Cubs Pet Patrol" class="nav-logo-wide">
+          <span class="nav-dot"></span>
+          <span class="brand-name">PAIRfect Paws</span>
+        </div>
+
+        <ul class="nav-links">
+         <li><a href="index.html">HOME</a></li>
+         <li><a href="#donate">DONATE</a></li>
+         <li><a href="login.html" class="login">LOGIN</a></li>
+        </ul>
+      </nav>
+
+      <section class="hero" id="home">
+        <div class="hero-phone">
+          <div class="phone-icon">☎</div>
+          <div class="phone-number">+63 918 985 2149</div>
+        </div>
+
+    <div class="hero-content">
+
+        <div class="hero-top">
+         <div class="hero-small-title">Compassion in Action</div>
+
+            <h1>
+             Welcome to <br>
+              <span>Red Cubs Pet Patrol</span>
+            </h1>
+    </div>
+
+        <div class="hero-bottom">
+         <h2>Together, We Make Every Pet Safe & Loved</h2>
+
+             <p>
+             We rescue, protect, and care for pets in need. Together, we make every
+             pet safe and loved — find your perfect match today.
+            </p>
+        </div>
+
+    </div>
+      </section>
+
+      <section class="mission" id="donate">
+        <div class="mission-img">
+          <img src="images/mission-pet.jpg.png" alt="Pets together">
+        </div>
+
+        <div class="mission-text">
+          <h2>Every Pet Deserves<br><span>Love &amp; Protection</span></h2>
+          <p>
+            Thousands of stray and neglected pets need our help every day.
+            At Red Cubs Pet Patrol, we believe compassion makes us human,
+            and with your support we can rescue, protect, and provide care
+            to those who can't speak for themselves.<br><br>
+            Your donation, big or small, gives food, shelter, and medical
+            care to pets who need a hero. Together, we can make every paw
+            feel safe and loved.
+          </p>
+          <a href="#services" class="btn-primary">Adopt a Pet</a>
+        </div>
+      </section>
+
+      <section class="services" id="services">
+        <h2>Every Pet Deserves<br><span>Care, Safety, and a Loving Home</span></h2>
+
+        <div class="services-grid">
+
+<div class="services-grid">
+
+  <div class="service-card">
+    <div class="img-box">
+      <img src="images/kapcon.jpg.png">
+    </div>
+    <h3>Rescue</h3>
+    <p>We rescue stray and injured animals from the streets and unsafe environments.</p>
+  </div>
+
+  <div class="service-card">
+    <div class="img-box">
+      <img src="images/adoption.jpg.png">
+    </div>
+    <h3>Adoption</h3>
+    <p>Find your perfect furry companion and give them a forever home filled with love.</p>
+  </div>
+
+  <div class="service-card">
+    <div class="img-box">
+      <img src="images/rescue.jpg.png">
+    </div>
+    <h3>Kapon</h3>
+    <p>Community outreach programs providing medical care and support for all pets.</p>
+  </div>
+
+</div>
+      </section>
+
+      <section class="shelter"> 
+        <div class="shelter-img">
+          <img src="images/shelter-pets.jpg.png" alt="Shelter pets">
+        </div>
+
+        <div class="shelter-text">
+          <h2>Where Every Visit<br>
+            <span>Brings <span>Hope</span></h2>
+
+          <div class="shelter-info">
+            <div class="shelter-item">
+              <h4>Red Cubs Cat Shelter</h4>
+              <p>7th Ave., Beverly Hills, Antipolo</p>
+            </div>
+
+            <div class="shelter-item">
+              <h4>Red Cubs Dog Shelter</h4>
+              <p>Danha Subd., San Jose, Antipolo</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-top">
+
+          <div class="footer-logo-box">
+            <img src="images/logo1.png.png" alt="Footer Logo" class="footer-logo">
+          </div>
+
+          <div class="footer-col">
+            <h5>About</h5>
+            <p>📍 7th Ave., Beverly Hills, Antipolo</p>
+            <p>🕐 Mon–Sat: 10AM–3PM</p>
+            <p>📞 +63 918 985 2149</p>
+          </div>
+
+          <div class="footer-col">
+            <h5>Services</h5>
+            <ul>
+              <li>Pet Rescue</li>
+              <li>Pet Adoption</li>
+              <li>Pet Sheltering</li>
+              <li>Pet Care</li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h5>Legal</h5>
+            <ul>
+              <li>Compliant with RA 8485</li>
+              <li>Compliant with RA 10173</li>
+              <li>Data privacy protected</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="footer-line"></div>
+
+        <div class="footer-bottom">
+          Copyright © 2025 PAIRfect Paws · Red Cubs Pet Patrol. All Rights Reserved.
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 10) {
+        nav.style.boxShadow = '0 2px 12px rgba(0,0,0,0.3)';
+      } else {
+        nav.style.boxShadow = 'none';
+      }
+    });
+
+    const cards = document.querySelectorAll('.service-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(card);
+    });
+  </script>
+
+</body>
+</html>

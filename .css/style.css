@@ -1,0 +1,412 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ─── NAVBAR ─── */
+nav {
+  background-color: #c0392b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nav-logo span {
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links li a {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.nav-links li a:hover {
+  opacity: 0.75;
+}
+
+.nav-links .btn-donate {
+  background: #fff;
+  color: #c0392b;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.nav-phone {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+              url('../images/hero-bg.jpg') center/cover no-repeat;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 40px;
+}
+
+.hero-badge {
+  background: #c0392b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.2;
+  max-width: 520px;
+  margin-bottom: 8px;
+}
+
+.hero h1 span {
+  color: #e74c3c;
+}
+
+.hero p {
+  color: #f0f0f0;
+  font-size: 14px;
+  max-width: 460px;
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+.btn-primary {
+  background: #c0392b;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-block;
+  transition: background 0.2s;
+  width: fit-content;
+}
+
+.btn-primary:hover {
+  background: #a93226;
+}
+
+/* ─── MISSION ─── */
+.mission {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 60px;
+  background: #fff;
+}
+
+.mission-img {
+  flex: 0 0 260px;
+}
+
+.mission-img img {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  height: 280px;
+}
+
+.mission-text h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-bottom: 12px;
+}
+
+.mission-text h2 span {
+  color: #c0392b;
+}
+
+.mission-text p {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+/* ─── SERVICES ─── */
+.services {
+  background: #f9f9f9;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.services h2 span {
+  color: #c0392b;
+}
+
+.services-grid {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.service-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  width: 200px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+}
+
+.service-card img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.service-card h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #c0392b;
+  margin-bottom: 6px;
+}
+
+.service-card p {
+  font-size: 11px;
+  color: #777;
+  line-height: 1.6;
+}
+
+/* ─── SHELTER ─── */
+.shelter {
+  background: #fff;
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.shelter-img img {
+  width: 260px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.shelter-text h2 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+.shelter-text h2 span {
+  color: #c0392b;
+}
+
+.shelter-info {
+  margin-top: 20px;
+}
+
+.shelter-item {
+  margin-bottom: 16px;
+}
+
+.shelter-item h4 {
+  color: #c0392b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.shelter-item p {
+  font-size: 13px;
+  color: #555;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: #1a1a1a;
+  color: #ccc;
+  padding: 40px 60px 20px;
+}
+
+.footer-grid {
+  display: flex;
+  gap: 60px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #333;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 0 0 220px;
+}
+
+.footer-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.footer-brand-text h4 {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.footer-brand-text p {
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+.footer-brand-text address {
+  font-style: normal;
+  font-size: 11px;
+  color: #aaa;
+  margin-top: 8px;
+  line-height: 1.7;
+}
+
+.footer-col h5 {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  font-size: 12px;
+  color: #aaa;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.footer-col ul li:hover {
+  color: #e74c3c;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 11px;
+  color: #666;
+  padding-top: 16px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  nav {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero {
+    padding: 50px 24px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .mission,
+  .shelter {
+    flex-direction: column;
+    padding: 40px 24px;
+  }
+
+  .mission-img {
+    flex: unset;
+    width: 100%;
+  }
+
+  .shelter-img img {
+    width: 100%;
+  }
+
+  .services {
+    padding: 40px 24px;
+  }
+
+  footer {
+    padding: 32px 24px 16px;
+  }
+
+  .footer-grid {
+    gap: 32px;
+  }
+}
